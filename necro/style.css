@@ -636,7 +636,7 @@ body.in-title #toast,#modalHost:not(:empty)~#toast{left:50%;bottom:4%;max-width:
 .languages button:hover{color:#fffad7}
 .languages i{font-style:normal;font-size:.73em;color:#ba9750}
 .stats-prompt{position:absolute;right:clamp(18px,2.7vw,72px);bottom:clamp(18px,4vh,74px);width:min(37vw,405px);padding:17px 20px 19px;text-align:left;background:linear-gradient(125deg,#142120f7,#0b0e10f7);border:1px solid #977749;border-radius:4px;box-shadow:0 6px 26px #000b,inset 0 0 0 3px #0e100e,inset 0 0 0 4px #84623675}
-.stats-prompt h2{color:var(--gold);font:600 clamp(19px,1.35vw,25px)/1.2 var(--text);margin:0}
+.stats-prompt h2{color:var(--gold);font:600 clamp(18px,1.3vw,23px)/1.25 var(--text);margin:0;text-wrap:balance}
 .stats-prompt p{color:#e2d6c1;font:400 clamp(15px,1.06vw,18px)/1.36 var(--text);margin:8px 0 13px;text-wrap:pretty}
 .stats-prompt .btn{width:105px;margin-left:auto;font-size:max(15px,.93rem)}
 @media (max-width:880px),(max-aspect-ratio:9/10),(max-height:490px){
