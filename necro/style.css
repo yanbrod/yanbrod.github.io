@@ -709,3 +709,11 @@ div.slot.vacant{opacity:.55}
  .slot small{font-size:.8rem}
  .file-line{gap:5px}
 }
+
+/* Construction survey */
+.build-key{display:flex;align-items:center;justify-content:space-evenly;gap:4px;padding-block:6px;border-block:1px solid #ac91504d;color:#e0d6b7;font-size:.81rem;line-height:1.2}
+.build-key span{display:inline-flex;align-items:center;gap:5px}
+.build-key span:before{content:"";box-sizing:border-box;width:.85em;height:.85em;box-shadow:0 1px 3px #090706;border:1px solid #83deb3;background:#255440}
+.build-key span:nth-child(2):before{border-color:#edb458;background:repeating-linear-gradient(135deg,#604119 0 3px,#daa751 3px 4px)}
+.build-key span:nth-child(3):before{border-color:#ed877b;background:linear-gradient(45deg,transparent 42%,#e89288 43% 55%,transparent 56%),linear-gradient(-45deg,transparent 42%,#e89288 43% 55%,transparent 56%),#673332}
+.plan-size{font:500 .9rem var(--text);color:#e1c282;display:inline-block;vertical-align:middle;white-space:nowrap;letter-spacing:0}
