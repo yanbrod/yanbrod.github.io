@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#111312">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; script-src 'self' file:">
+  <title>Ночной удел — хроники некрополя</title>
+  <link rel="icon" type="image/png" href="assets/models/chapel.png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+</head>
+<body class="in-title">
+  <div id="symbols"></div>
+  <main id="stage" inert>
+    <div id="board">
+      <canvas id="world" aria-label="Долина некрополя"></canvas>
+      <canvas id="marks" aria-hidden="true"></canvas>
+      <div id="veil"></div>
+      <div id="hud">
+        <div id="stock" class="brass"></div>
+        <button id="alarm" data-do="panel council" aria-label="Колокола тревоги"></button>
+        <div id="timebar" class="brass"></div>
+        <nav id="dock" class="brass" aria-label="Действия"></nav>
+        <div id="options" class="brass"></div>
+        <div id="news"></div>
+        <div id="float"></div>
+        <div id="pings"></div>
+        <div id="hint"></div>
+        <div id="warning"></div>
+        <div id="pauseNote"></div>
+        <button id="openInfo" class="btn" data-do="toggle-info" aria-label="Сведения о городе"></button>
+      </div>
+    </div>
+    <aside id="folio" class="brass">
+      <div id="mapFrame">
+        <canvas id="map" aria-label="Карта долины. Нажмите, чтобы перенести камеру"></canvas>
+        <div id="mapControls"></div>
+      </div>
+      <div id="pageTitle"></div>
+      <section id="page" aria-label="Подробности"></section>
+      <footer id="tabs"></footer>
+      <button id="moreBelow" data-do="page-down" aria-label="Листать ниже" hidden></button>
+    </aside>
+  </main>
+  <section id="entrance"></section>
+  <div id="modalHost"></div>
+  <div id="toast" aria-live="polite"></div>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <div id="splash"><div><span aria-live="polite">✦</span></div></div>
+  <noscript>Для игры требуется включить JavaScript.</noscript>
+</body>
+</html>
