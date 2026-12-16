@@ -4,11 +4,15 @@
  --deep:#0f100f;--panel:clamp(298px,22.4vw,372px);--edge:14px;--gutter:16px;
  --paper:linear-gradient(112deg,rgba(78,57,38,.085),rgba(8,9,10,.21)),url("assets/grain.png"),linear-gradient(160deg,#1d1b19,#101213 78%);
  --edge-line:linear-gradient(116deg,#8e622c,#f6df9e 12%,#966939 28%,#513c24 41%,#cda96c 56%,#765831 76%,#ead39c 89%,#69421d);
- --title:"Cormorant Garamond",Georgia,serif;
- --text:"Spectral",Georgia,serif;
+ --display:"Cormorant Garamond",Georgia,serif;
+ --book:"Spectral",Georgia,serif;
+ --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+ --title:var(--display);
+ --text:var(--book);
  --fs:16px;
  color-scheme:dark;font-size:var(--fs);font-family:var(--text);font-variant-numeric:lining-nums tabular-nums
 }
+:root[data-typeface=sans]{--text:var(--sans);--title:var(--sans)}
 html,body,#stage{margin:0;width:100%;height:100%;overflow:hidden;background:#0e1010;color:var(--soft)}
 body{user-select:none;-webkit-user-select:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.35}
 button,input,select{font:inherit;color:inherit;line-height:1.22}
@@ -163,7 +167,7 @@ em{font-style:normal;color:var(--gold)}
 .prices.small .cost{font-size:.89rem}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;width:100%;padding:8px 10px;color:#f5dc9e;background:linear-gradient(#544335bd,#2f2418b5 49%,#261c14de 50%,#453421a1),url("assets/grain.png"),#191612;border:1px solid #a28049;border-radius:4px;box-shadow:0 0 0 1px #060606,0 0 0 2px #4e391e,inset 0 0 0 2px #15110e,inset 0 0 0 3px #6b512f,inset 0 1px 4px #fff3,0 3px 5px #0006;font-size:.99rem;font-weight:600;transition:filter .12s,border-color .12s}
 .btn.primary{background:linear-gradient(#274c3df5,#193a2df5 49%,#0e281ff8 52%,#1d3e2dd1),url("assets/grain.png"),#102c25;color:#faedc3;border-color:#e4ba74;box-shadow:0 0 0 1px #060606,0 0 0 2px #796139,inset 0 0 0 2px #101610,inset 0 0 0 3px #907646,inset 0 1px 4px #fff3,0 4px 7px #0007}
-.btn.big{min-height:52px;font:700 1.43rem var(--title);line-height:1.05}
+.btn.big{min-height:52px;font:600 1.21rem/1.2 var(--text)}
 .btn.danger{background:linear-gradient(#5e3128,#361816 50%,#301310 51%,#46211b)}
 .btn.small{font-size:.89rem;min-height:35px;padding:6px 8px;gap:5px}
 .btn.square{width:32px;min-width:32px;height:32px;min-height:32px;padding:4px}
@@ -207,15 +211,23 @@ button[aria-disabled=true]:hover{filter:saturate(.59) brightness(.87)}
 .modal.compact{width:min(426px,94vw)}
 .modal>header{position:relative;display:flex;justify-content:center;align-items:center;min-height:49px;gap:12px;padding:3px 28px 11px;text-align:center}
 .modal>header .tiny{position:absolute;right:1px}
-.modal h1{font-size:2.08rem;color:var(--gold)}
-.modal h2{font-size:1.55rem}
+.modal h1{font:600 1.8rem/1.16 var(--text);color:var(--gold);text-wrap:balance}
+.modal h2{font:600 1.35rem/1.2 var(--text);text-wrap:balance}
 .modal .body{overflow-y:auto;scrollbar-color:#776042 transparent;scrollbar-width:thin;padding:6px;min-height:0;display:flex;flex-direction:column;gap:14px}
 .modal .body>*{flex-shrink:0}
 .modal .picture{height:clamp(135px,28vh,295px)}
 .modal .picture.hero{height:clamp(190px,32vh,307px)}
 .modal .pair{gap:13px}
 .modal .item{padding:10px}
-.modal .story{font:700 1.44rem/1.23 var(--title);color:#e2d0aa;padding:0 12px}
+/* Use the text face for dialogue. The display face has ornate Cyrillic
+   letterforms that work best in a short headline. */
+.modal .story{font:400 clamp(18px,1.25rem,21px)/1.44 var(--text);color:#f2e3c7;padding-inline:clamp(3px,1vw,12px);max-width:54ch;margin-inline:auto;text-wrap:balance;overflow-wrap:anywhere}
+.modal .speaker{font:600 max(15px,1rem)/1.35 var(--text);color:#e2c387;letter-spacing:.015em;text-wrap:balance}
+.modal .speaker+.story{margin-top:-.15rem}
+.modal.petition .body{gap:clamp(8px,1.28vh,14px)}
+.modal.petition .picture.hero{height:clamp(160px,30vh,295px)}
+.modal.petition .story{padding-block:3px}
+.modal.petition .body>small{font-size:max(14px,.9rem);color:#cdbf9f}
 .pathgroup{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .pathgroup .tile{height:clamp(80px,13vh,125px);padding:4px 4px 7px}
 .pathgroup .tile img{width:100%;object-fit:cover}
@@ -314,7 +326,7 @@ kbd{font:600 .85rem var(--text);border:1px solid #6f5635;color:#e3c484;box-shado
  .tool{font-size:.76rem}
  .tool .badge{right:0}
  .modal{padding:10px}
- .modal h1{font-size:1.68rem}
+ .modal h1{font-size:1.53rem}
 }
 @media(prefers-reduced-motion:reduce){
  .modal,#folio,#splash,.meter>i,.tool .ico{animation:none;transition:none}
@@ -553,13 +565,21 @@ body.panorama #veil{background:radial-gradient(ellipse at 50% 49%,transparent 53
 
 .sigil.intrigue-seal{position:relative;background:radial-gradient(ellipse at center,#622824,#210d12 68%,#130c0c);border-color:#ce6453}
 .sigil.intrigue-seal::after{content:"";position:absolute;bottom:1px;right:1px;width:9px;height:9px;border:1px solid #ffc991;box-shadow:0 0 0 2px #230e10,0 1px 5px #000;background:linear-gradient(135deg,#ff8070,#d72f21 51%,#670a14);transform:rotate(45deg)}
-.modal.intrigue .picture.hero{height:auto;aspect-ratio:1.04}
-.modal.intrigue .story{font-size:1.34rem;line-height:1.18}
+.modal.intrigue .picture.hero{height:auto;aspect-ratio:1.04;max-height:43vh}
+.modal.intrigue h2{font:600 max(18px,1.24rem)/1.23 var(--text);text-wrap:balance}
+.modal.intrigue .story{font-size:clamp(17px,1.15rem,20px);line-height:1.41;text-align:start;padding-inline:5px;text-wrap:pretty}
 .modal.intrigue .box{padding:10px 12px}
 .modal.intrigue .box p{font-size:.98rem}
 .modal.intrigue .minor{color:#f3a994}
 .modal.intrigue .twocol{align-items:center}
-@media(max-width:720px){.modal.intrigue .twocol{grid-template-columns:1fr}.modal.intrigue .picture.hero{height:185px;aspect-ratio:auto}}
+@media(max-width:720px){
+ .modal.intrigue .twocol{grid-template-columns:minmax(0,1fr);gap:8px}
+ .modal.intrigue .twocol>.stack:first-child{display:grid;grid-template-columns:clamp(78px,23vw,124px) minmax(0,1fr);column-gap:12px}
+ .modal.intrigue .picture.hero{grid-row:1/3;align-self:center;aspect-ratio:1;width:100%}
+ .modal.intrigue h2{align-self:end}
+ .modal.intrigue .link{align-self:start;min-height:26px}
+ .modal.intrigue .story{grid-column:1/-1}
+}
 
 
 /* Building dependencies. The paths stay pinned to the cards at any scale. */
@@ -594,7 +614,7 @@ body.in-title #toast,#modalHost:not(:empty)~#toast{left:50%;bottom:4%;max-width:
 .opening-wrap{width:37.5vw;max-width:780px;min-width:420px;display:grid;justify-items:center;justify-content:stretch;row-gap:clamp(20px,5.6vh,91px);color:var(--ivory);animation:reveal .83s ease-out}
 .opening-wrap header{width:100%;display:flex;flex-direction:column;align-items:center}
 .opening-wrap .crest{color:#ceaa69;filter:drop-shadow(0 3px 4px #000);width:56%;max-height:8vh;margin-bottom:clamp(6px,1.3vh,17px)}
-.opening-wrap h1{margin:0;font:700 clamp(58px,5.31vw,116px)/1 var(--title);letter-spacing:-.043em;font-variant:small-caps;white-space:nowrap;color:#f6dfa6;
+.opening-wrap h1{margin:0;font:700 clamp(58px,5.31vw,116px)/1 var(--display);letter-spacing:-.043em;font-variant:small-caps;white-space:nowrap;color:#f6dfa6;
  background:linear-gradient(#b8874c 0%,#fff5cd 22%,#edcb85 50%,#f8e6ab 58%,#ae763a 92%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 #382310) drop-shadow(0 4px 11px #000)}
 :lang(en) .opening-wrap h1{font-size:clamp(56px,4.92vw,109px)}
 .opening-wrap header p{display:flex;align-items:center;justify-content:center;gap:12px;width:86%;margin:1.55vh 0 0;padding-left:.2em;color:#d4be92;letter-spacing:.26em;text-transform:uppercase;font:500 clamp(11px,.88vw,19px) var(--text);white-space:nowrap}
@@ -652,6 +672,23 @@ body.in-title #toast,#modalHost:not(:empty)~#toast{left:50%;bottom:4%;max-width:
  .opening-wrap,.title-fireflies i,.modal{animation:none}
 }
 .pause-menu .languages,.modal .languages{font-size:1.03rem}
+.type-picker{display:flex;align-items:stretch;background:#100f0e;border:1px solid #735533;border-radius:4px;padding:2px}
+.type-picker button{font:600 max(14px,.95rem)/1.25 var(--book);padding:5px clamp(6px,1vw,12px);min-height:34px;color:#c5bca7}
+.type-picker button+button{font-family:var(--sans)}
+.type-picker button[aria-pressed=true]{color:#ffebba;box-shadow:inset 0 0 0 1px #b28c52;background:#304238;border-radius:2px}
+.type-picker button:hover{color:#fff3cb}
+:root[data-typeface=sans] .opening-choice{font-size:clamp(20px,1.72vw,39px)}
+:root[data-typeface=sans] .opening-choice.featured{font-size:clamp(23px,2.1vw,43px)}
+:root[data-typeface=sans] #pageTitle h1{font-size:1.36rem;line-height:1.15;padding-inline:32px}
+:root[data-typeface=sans] #pageTitle h1.home{font-size:1.57rem}
+:root[data-typeface=sans] .modal h1{font-size:clamp(21px,4.7vw,1.63rem);line-height:1.2}
+:root[data-typeface=sans] h2{font-size:1.36rem;line-height:1.2}
+:root[data-typeface=sans] h3{font-size:1.18rem;line-height:1.2}
+:root[data-typeface=sans] .modal .story{font-size:clamp(17px,1.14rem,20px)}
+:root[data-typeface=sans] .modal.intrigue .story{font-size:clamp(16px,1.09rem,19px)}
+@media(max-height:485px){
+ :root[data-typeface=sans] .opening-choice,:root[data-typeface=sans] .opening-choice.featured{font-size:clamp(16px,4.7vh,21px)}
+}
 .modal.savebook{width:min(594px,95vw)}
 .modal.savebook .body{gap:9px}
 .file-line{display:flex;align-items:center;gap:9px}
