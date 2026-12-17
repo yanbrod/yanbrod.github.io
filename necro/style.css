@@ -1191,3 +1191,93 @@ body:not(.in-title) #buildStamp,body:has(#modalHost:not(:empty)) #buildStamp{dis
 .btn.unavailable[disabled]{display:flex;flex-wrap:wrap;row-gap:3px;cursor:not-allowed;filter:none;background:#231b19;color:#d4be99}
 .btn.unavailable[disabled] small{flex:1 0 100%;font-size:.87rem;line-height:1.16;color:#ffaea1;white-space:normal;text-align:center}
 .btn.unavailable .cost.red{color:#ff826a;text-decoration:underline;text-underline-offset:3px}
+
+/* City Charter. The names, articles and seal impressions remain live text. */
+.modal.charter{width:min(980px,95vw);max-height:95vh}
+.modal.charter .body{gap:10px}
+.charter .pathgroup .tile{position:relative;height:clamp(74px,11vh,116px);padding:3px 3px 8px;isolation:isolate}
+.charter .tile>svg{position:absolute;top:3px;right:4px;filter:drop-shadow(0 1px 3px #000)}
+.charter .tile.chosen img{outline:1px solid #d6bc84}
+.charter .tile span{display:flex;gap:.45em;justify-content:center;align-items:baseline;font-size:1rem}
+.charter .tile b{color:#d8b576;font-size:.92em;letter-spacing:.03em}
+.charter .tile.on span{color:white}
+.charter .tile.on img{filter:saturate(1.3) brightness(1.15)}
+.charter .tile:not(.on) img{filter:saturate(.6) brightness(.77)}
+.charter .tile:hover img{filter:none}
+.deed{
+ --ink:#362313;--jade:#1c523a;--redink:#78261b;--rule:#86633585;
+ padding:13px 15px 16px;position:relative;color:var(--ink);border:1px solid #ab864f;
+ background:linear-gradient(92deg,#65451b24,transparent 11%,#fff5d144 48%,transparent 89%,#65451b20),linear-gradient(#f5deb162,#eed59e8c),url("assets/grain.png"),linear-gradient(157deg,#dbbd7e,#f2dfb6 38%,#e0c58e 75%,#c49d66);
+ box-shadow:inset 0 0 17px #512e129c,0 3px 6px #0006;text-shadow:none;
+ font:400 max(15px,.98rem)/1.22 var(--text)
+}
+.deed:after{content:"";position:absolute;inset:5px;border:1px solid #83542977;outline:1px solid #fff4bf51;outline-offset:1px;pointer-events:none}
+.deed-title{display:flex;justify-content:center;align-items:center;gap:12px}
+.deed-title:before,.deed-title:after{content:"";width:13%;height:4px;border-block:1px solid var(--rule)}
+.modal .deed h2{color:#4d2416;font:700 clamp(26px,2rem,34px)/1.08 var(--title);text-shadow:none;text-transform:none;text-align:center}
+.deed .preamble{margin:4px auto 12px;text-align:center;text-wrap:balance;color:#583b24;max-width:70ch;font-size:.96em}
+.articles{display:grid;grid-template-columns:1.04fr 1.07fr .97fr;border-top:1px solid var(--rule);padding-top:7px}
+.article{display:flex;flex-direction:column;min-width:0;padding:0 12px 0 10px}
+.article+.article{border-left:1px solid var(--rule);padding-left:16px}
+.article header{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:44px;margin:0 0 4px}
+.deed h3{margin:0;color:#51291a;font:700 1.42rem/1.1 var(--title);letter-spacing:.01em;text-shadow:none;text-transform:none}
+.imprint{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;border:1px dashed #7b532b99;box-shadow:inset 0 0 0 3px #8f592d1c}
+.sealed .imprint{position:relative;transform:rotate(-9deg);border-radius:46% 52% 41% 55%/44% 44% 58% 53%;
+ background:radial-gradient(circle at 54% 60%,#9f2318 0,#841615 47%,#60110d 54%,#e56339 61%,#9e1912 66%,#5a1109 81%);
+ border:1px solid #6f130d;box-shadow:1px 2px 2px #4f281797,inset 1px 1px 2px #ffa472aa,inset -2px -2px 2px #460804a8}
+.sealed .imprint svg{width:24px;fill:#9d2015;stroke:#e68451;stroke-width:1.75;filter:drop-shadow(1px 1px .2px #49130a);stroke-linejoin:round;stroke-linecap:round}
+.deed button,.deed small,.deed p{color:inherit;text-shadow:none}
+.deed button{white-space:normal;line-height:1.22;letter-spacing:normal}
+.deed button:focus-visible{outline-color:var(--redink)}
+.deed-line,.autograph{width:100%;display:flex;align-items:center;text-align:left;gap:6px;min-height:30px;padding:4px;border-bottom:1px solid #754f2a40}
+.deed-line b{margin-left:auto;color:var(--redink);white-space:nowrap;font-weight:600}
+.deed-line.kept,.deed-line.kept b{color:var(--jade);font-weight:600}
+.deed button:hover,.deed button:focus-visible{background:#a65d2021;color:#722219;text-decoration:underline;text-underline-offset:2px;box-shadow:none;filter:none}
+.article .link{margin:6px 0;align-self:start;font-size:.94em;color:#752518;text-decoration:underline;text-underline-offset:2px}
+.article p{padding:0 4px;margin:9px 0;text-align:left;line-height:1.27}
+.autographs{max-height:clamp(180px,26vh,268px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#7e502c82 transparent;scroll-snap-type:y proximity}
+.autograph{scroll-snap-align:start}
+.autographs::-webkit-scrollbar{width:5px}
+.autographs::-webkit-scrollbar-thumb{background-color:#7e502c87;border-radius:4px}
+.autograph{align-items:flex-start;flex-direction:column;gap:2px;padding:6px 4px;border-bottom:1px dashed var(--rule)}
+.autograph span{font-weight:600}
+.autograph small{font-size:.92em;line-height:1.15;color:#5a3620}
+.autograph.in-ink{color:#1e3c47;border-bottom-style:solid;padding:2px 4px;justify-content:center}
+.autograph.in-ink span{font:400 1.38rem/1.17 "Marck Script",var(--book);transform:rotate(-2deg);transform-origin:left center}
+.autograph:nth-child(even).in-ink span{transform:rotate(1deg)}
+.boon{display:flex;align-items:center;gap:6px;margin-top:auto;padding:7px 3px 0;font-weight:600;color:#603d27;font-size:.95em}
+.boon:before{content:"◇";font-size:1.08em}
+.boon.active{color:var(--jade)}
+.boon.active:before{content:"◆"}
+.deed-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.deed-actions small{flex:1;max-width:57ch;text-align:left;padding-left:4px}
+.deed-actions .btn{min-width:min(36%,300px);max-width:66%;min-height:43px;padding:6px 14px}
+.deed-actions .statrow{flex-grow:1}
+.deed-actions .meter{display:none}
+.signature-verdict{color:var(--green);display:flex;align-items:center;justify-content:center;gap:7px}
+#objective button.charter-chip{height:auto;min-height:41px;padding:4px 10px;line-height:1.13}
+#objective .charter-chip small{display:block;color:var(--soft);font-size:.9em;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:801px) and (max-height:800px){
+ .modal.charter{padding:10px}
+ .modal.charter>header{min-height:38px;padding-bottom:4px}
+ .modal.charter .body{gap:7px}
+ .charter .pathgroup .tile{height:clamp(65px,10.4vh,82px)}
+ .deed .preamble{margin-bottom:6px}
+ .deed-line{min-height:27px}
+ .article header{min-height:36px;margin-bottom:1px}
+ .articles{padding-top:4px}
+ .autographs{max-height:clamp(145px,26vh,209px)}
+}
+@media(max-width:800px){
+ .modal.charter{padding:9px}
+ .charter .tile span{flex-direction:column;gap:3px;align-items:center;font-size:.84rem}
+ .charter .tile img{height:calc(100% - 2.1rem)}
+ .articles{display:flex;flex-direction:column}
+ .article,.article+.article{padding:4px 5px 8px;border-left:none}
+ .article+.article{border-top:1px solid var(--rule)}
+ .autographs{max-height:none;overflow:visible}
+ .deed-actions{flex-direction:column}
+ .deed-actions .btn{width:100%;max-width:none}
+ .charter .pathgroup{gap:3px}
+ .charter .pathgroup .tile{padding:2px 0 6px}
+}
