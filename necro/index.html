@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#111312">
   <meta name="color-scheme" content="dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; style-src 'self' file: 'unsafe-inline'; connect-src https://us.i.posthog.com; script-src 'self' file:">
-  <meta name="necro-posthog" data-release="1b5902858b" content="phc_oxojWNvKomi2cckqPehS4V8WK3x8BFC6H8dGRg2g8UVQ">
+  <meta name="necro-posthog" data-release="1cdf6e444a" content="phc_oxojWNvKomi2cckqPehS4V8WK3x8BFC6H8dGRg2g8UVQ">
   <title>Ночной удел — хроники некрополя</title>
   <link rel="icon" type="image/png" href="assets/models/chapel.png">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="style.css?v=68902e94c5">
-  <script defer src="game.js?v=1b5902858b"></script>
+  <link rel="stylesheet" href="style.css?v=0b38150cc4">
+  <script defer src="game.js?v=1cdf6e444a"></script>
 </head>
 <body class="in-title">
   <div id="symbols"></div>
@@ -22,13 +22,21 @@
       <div id="veil"></div>
       <div id="hud">
         <div id="stock" class="brass"></div>
-        <button id="alarm" data-do="panel council" aria-label="Колокола тревоги"></button>
+        <button id="alarm" data-do="panel defense" aria-label="Колокола тревоги"></button>
+        <div id="objective"></div>
+        <section id="desk" class="brass" aria-labelledby="deskLabel" hidden>
+          <div id="deskHead"></div>
+          <div id="deskBody"></div>
+        </section>
         <div id="timebar" class="brass"></div>
         <nav id="dock" class="brass" aria-label="Действия"></nav>
+        <div id="timeline" class="brass"></div>
+        <nav id="hotbar" class="brass"></nav>
         <div id="options" class="brass"></div>
         <div id="news"></div>
         <div id="float"></div>
         <div id="pings"></div>
+        <div id="inspect"></div>
         <div id="hint"></div>
         <div id="warning"></div>
         <div id="pauseNote"></div>
@@ -43,7 +51,6 @@
       <div id="pageTitle"></div>
       <section id="page" aria-label="Подробности"></section>
       <footer id="tabs"></footer>
-      <button id="moreBelow" data-do="page-down" aria-label="Листать ниже" hidden></button>
     </aside>
   </main>
   <section id="entrance"></section>
