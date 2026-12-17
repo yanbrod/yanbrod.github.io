@@ -1178,3 +1178,16 @@ div.slot.vacant{opacity:.55}
  .modal.charter .twocol>.stack:first-child{gap:2px}
  .modal.charter .statrow{min-height:22px}
 }
+
+/* Build identification survives a failed script load. */
+.build-stamp{padding:5px 8px;line-height:1.35;font:500 12px/1.35 var(--sans);font-variant-numeric:tabular-nums;color:#c6b99b;background:none;border:0;text-shadow:0 1px 3px #000;cursor:copy;transition:color .15s,background .15s}
+.build-stamp:hover,.build-stamp:focus-visible{color:var(--ivory);background:#080b09a6}
+#buildStamp{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(9px,env(safe-area-inset-top));z-index:13;background:#080b095c;border-radius:3px}
+body:not(.in-title) #buildStamp,body:has(#modalHost:not(:empty)) #buildStamp{display:none}
+.pause-menu .build-stamp{width:100%;margin-top:auto}
+.old-score{color:#c3b39a;font-variant-numeric:tabular-nums}
+@media(max-width:740px),(max-height:510px){#buildStamp{font-size:10px;right:4px;top:2px;max-width:98vw}#entrance{padding-top:calc(27px + env(safe-area-inset-top))}}
+
+.btn.unavailable[disabled]{display:flex;flex-wrap:wrap;row-gap:3px;cursor:not-allowed;filter:none;background:#231b19;color:#d4be99}
+.btn.unavailable[disabled] small{flex:1 0 100%;font-size:.87rem;line-height:1.16;color:#ffaea1;white-space:normal;text-align:center}
+.btn.unavailable .cost.red{color:#ff826a;text-decoration:underline;text-underline-offset:3px}
