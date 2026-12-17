@@ -1281,3 +1281,11 @@ body:not(.in-title) #buildStamp,body:has(#modalHost:not(:empty)) #buildStamp{dis
  .charter .pathgroup{gap:3px}
  .charter .pathgroup .tile{padding:2px 0 6px}
 }
+
+/* The proclamation takes the vacant procession slot for one night. */
+.moment.proclamation{--hue:#f8cb6d;color:#ffe4a0;flex:1.35}
+.night-track .proclamation{background:#ffdf91;transform:translateX(-50%) rotate(45deg);box-shadow:0 0 6px #efb959}
+#timeline:has(.moment.proclamation:hover) i.proclamation{filter:brightness(1.7)}
+.failed-pledge{display:flex;justify-content:center;align-items:center;color:var(--red);gap:8px;font-size:.95rem}
+.deed-actions small+.btn{flex-shrink:0;width:fit-content;max-width:52%}
+@media(max-width:800px){.deed-actions small+.btn{max-width:none;width:100%}}
